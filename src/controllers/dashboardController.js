@@ -18,10 +18,15 @@ const buildStats = (screenings = []) => {
 
 export const getDashboard = async (req, res, next) => {
   try {
+    console.log('Dashboard access attempt by user:', req.session?.user);
+    
     const screenings = await listScreenings({ userId: req.session.user.id, role: req.session.user.role });
+    console.log('Screenings loaded:', screenings.length);
+    
     const stats = buildStats(screenings);
     const dietPlan = stats.latest ? stats.latest.analysis.diet : analyzeDrMetrics({}).diet;
 
+    console.log('Rendering dashboard...');
     res.render('pages/dashboard', {
       title: 'RETINEX — Dashboard',
       description: 'Your unified RETINEX workspace.',
@@ -29,7 +34,9 @@ export const getDashboard = async (req, res, next) => {
       stats,
       dietPlan,
     });
+    console.log('Dashboard rendered successfully');
   } catch (error) {
+    console.error('Dashboard error:', error);
     next(error);
   }
 };

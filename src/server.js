@@ -32,13 +32,13 @@ app.use(
   session({
     name: 'retinex.sid',
     secret: process.env.SESSION_SECRET || 'retinex-secret-change-me',
-    resave: false,
+    resave: true,
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 1000 * 60 * 60 * 4, // 4 hours
+      secure: false, // Disable secure for debugging
+      maxAge: 1000 * 60 * 60 * 24, // 24 hours
     },
   })
 );

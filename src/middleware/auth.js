@@ -1,8 +1,14 @@
 export const requireAuth = (req, res, next) => {
+  console.log('Auth check - Session user:', req.session?.user);
+  console.log('Auth check - Session ID:', req.sessionID);
+  
   if (req.session?.user) {
+    console.log('User authenticated, proceeding...');
     next();
     return;
   }
+  
+  console.log('User not authenticated, redirecting to login');
   req.flash('error', 'You need to log in to continue.');
   res.redirect('/login');
 };

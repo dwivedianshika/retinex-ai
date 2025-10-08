@@ -11,15 +11,21 @@ export const getLogin = async (req, res) => {
 
 export const postLogin = async (req, res, next) => {
   try {
+    console.log('Login attempt:', { email: req.body.email, hasPassword: !!req.body.password });
+    
     await Promise.all(loginSchema.map((rule) => rule.run(req)));
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
+      console.log('Validation errors:', errors.array());
       req.flash('error', errors.array().map((err) => err.msg));
       res.redirect('/login');
       return;
     }
 
+    console.log('Attempting to login user...');
     const user = await loginUser(req.body.email, req.body.password);
+    console.log('User logged in successfully:', { id: user.id, name: user.name, role: user.role });
+    
     req.session.user = {
       id: user.id,
       name: user.name,
@@ -27,18 +33,15 @@ export const postLogin = async (req, res, next) => {
       role: user.role,
     };
     
-    // Save session before redirecting
-    req.session.save((err) => {
-      if (err) {
-        console.error('Session save error:', err);
-        req.flash('error', 'Login failed. Please try again.');
-        res.redirect('/login');
-        return;
-      }
-      req.flash('success', `Welcome back ${user.name.split(' ')[0]}!`);
-      res.redirect('/dashboard');
-    });
+    console.log('Session user set:', req.session.user);
+    
+    // Immediate redirect without session save for Vercel compatibility
+    req.flash('success', `Welcome back ${user.name.split(' ')[0]}!`);
+    console.log('Redirecting to dashboard...');
+    res.redirect('/dashboard');
+    
   } catch (error) {
+    console.error('Login error:', error);
     if (error.name === 'AuthError') {
       req.flash('error', error.message);
       res.redirect('/login');

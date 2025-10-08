@@ -10,7 +10,15 @@ import { requireGuest } from '../middleware/auth.js';
 
 const router = Router();
 
-router.get('/', requireGuest, getLogin);
+// Root route - redirect authenticated users to dashboard
+router.get('/', (req, res) => {
+  if (req.session?.user) {
+    res.redirect('/dashboard');
+    return;
+  }
+  res.redirect('/login');
+});
+
 router.get('/login', requireGuest, getLogin);
 router.post('/login', postLogin);
 

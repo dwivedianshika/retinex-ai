@@ -26,8 +26,18 @@ export const postLogin = async (req, res, next) => {
       email: user.email,
       role: user.role,
     };
-    req.flash('success', `Welcome back ${user.name.split(' ')[0]}!`);
-    res.redirect('/dashboard');
+    
+    // Save session before redirecting
+    req.session.save((err) => {
+      if (err) {
+        console.error('Session save error:', err);
+        req.flash('error', 'Login failed. Please try again.');
+        res.redirect('/login');
+        return;
+      }
+      req.flash('success', `Welcome back ${user.name.split(' ')[0]}!`);
+      res.redirect('/dashboard');
+    });
   } catch (error) {
     if (error.name === 'AuthError') {
       req.flash('error', error.message);

@@ -1,0 +1,35 @@
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <div class="nav__brand">
+          <img src="/images/retinex-logo.svg" alt="RETINEX Logo" class="nav__logo-img" width="120" height="40">
+          <span class="nav__title">RETINEX</span>
+        </div>
+        <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu">
+          <span class="visually-hidden">Toggle navigation</span>
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+        </button>
+        <div class="nav__links" id="nav-menu">
+          <% if (currentUser) { %>
+          <a href="/dashboard" class="nav__link">Dashboard</a>
+          <% if (currentUser.role === 'professional') { %>
+          <a href="/professional" class="nav__link">Clinician workspace</a>
+          <% } %>
+          <% if (currentUser.role === 'patient') { %>
+          <a href="/patient" class="nav__link">Patient portal</a>
+          <% } %>
+          <form method="post" action="/logout" class="nav__logout">
+            <button type="submit" class="btn btn--ghost">Sign out</button>
+          </form>
+          <% } else { %>
+          <a href="/login" class="nav__link">Login</a>
+          <a href="/register" class="nav__link btn btn--ghost">Create account</a>
+          <% } %>
+          <button class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀️</span>
+            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">🌙</span>
+          </button>
+        </div>
+      </nav>
+    </header>

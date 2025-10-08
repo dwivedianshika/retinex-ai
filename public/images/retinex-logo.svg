@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" class="retinex-logo">
+  <!-- Medical Cross Background -->
+  <rect x="5" y="15" width="25" height="10" fill="#2563eb" rx="2"/>
+  <rect x="15" y="5" width="5" height="30" fill="#2563eb" rx="1"/>
+  
+  <!-- Eye Symbol -->
+  <ellipse cx="45" cy="20" rx="12" ry="6" fill="#1e40af" stroke="#3b82f6" stroke-width="1"/>
+  <circle cx="45" cy="20" r="3" fill="#60a5fa"/>
+  <circle cx="46" cy="19" r="1" fill="#ffffff"/>
+  
+  <!-- RETINEX Text -->
+  <text x="65" y="16" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e40af">RETINEX</text>
+  <text x="65" y="28" font-family="Inter, sans-serif" font-size="6" font-weight="500" fill="#6b7280">Galgotias University</text>
+  
+  <!-- AI Circuit Pattern -->
+  <circle cx="110" cy="10" r="2" fill="#10b981"/>
+  <circle cx="110" cy="20" r="2" fill="#10b981"/>
+  <circle cx="110" cy="30" r="2" fill="#10b981"/>
+  <line x1="110" y1="12" x2="110" y2="18" stroke="#10b981" stroke-width="1"/>
+  <line x1="110" y1="22" x2="110" y2="28" stroke="#10b981" stroke-width="1"/>
+</svg>

@@ -1,0 +1,128 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main class="workspace workspace--patient" id="main">
+  <section class="section" data-animate="fade-up">
+    <div class="section__header">
+      <p class="section__eyebrow">Personal eye health</p>
+      <h1>Stay ahead with personalised insights.</h1>
+      <p>Your latest screening stage is <strong><%= lastAnalysis.stage %></strong> with a score of <strong><%= lastAnalysis.score %></strong>.</p>
+    </div>
+    <div class="cards cards--diet">
+      <article class="card">
+        <h2>Dietary focus</h2>
+        <ul>
+          <% lastAnalysis.diet.focus.forEach((item) => { %>
+          <li><%= item %></li>
+          <% }) %>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Avoid / limit</h2>
+        <ul>
+          <% lastAnalysis.diet.limit.forEach((item) => { %>
+          <li><%= item %></li>
+          <% }) %>
+        </ul>
+      </article>
+      <article class="card card--alert">
+        <h2>Care guidance</h2>
+        <p><%= lastAnalysis.guidance %></p>
+        <p><strong>Follow-up:</strong> <%= lastAnalysis.followUp %></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" data-animate="fade-up">
+    <div class="section__header">
+      <p class="section__eyebrow">Image Analysis</p>
+      <h2>Upload your retinal images for instant analysis.</h2>
+    </div>
+    <form enctype="multipart/form-data" class="form" data-image-upload-form>
+      <div class="form__field">
+        <label for="image">Upload retinal image</label>
+        <input type="file" id="image" name="image" accept="image/*" required />
+        <small class="form__hint">Accepted formats: JPG, PNG. Maximum size: 10MB</small>
+      </div>
+      <div class="form__field form__field--checkbox">
+        <label class="switch">
+          <input type="checkbox" name="saveScreening" value="true" checked />
+          <span class="switch__label">Save to my screening history</span>
+        </label>
+      </div>
+      <button type="submit" class="btn btn--solid">Analyze My Image</button>
+      <div data-upload-progress style="display: none;"></div>
+      <div data-upload-result style="display: none;"></div>
+      <div data-upload-error style="display: none;"></div>
+    </form>
+    <div class="card" data-image-result-card hidden style="margin-top: 24px;">
+      <h3>Your Analysis Results</h3>
+      <div data-image-analysis-result></div>
+    </div>
+  </section>
+
+  <section class="section" data-animate="fade-up">
+    <div class="section__header">
+      <p class="section__eyebrow">Add new screening</p>
+      <h2>Share updates with your care team in minutes.</h2>
+    </div>
+    <form class="form form--grid" data-screening-form>
+      <div class="form__field">
+        <label for="microaneurysms">Microaneurysms</label>
+        <input type="number" id="microaneurysms" name="microaneurysms" min="0" max="150" required />
+      </div>
+      <div class="form__field">
+        <label for="hemorrhages">Hemorrhages</label>
+        <input type="number" id="hemorrhages" name="hemorrhages" min="0" max="150" required />
+      </div>
+      <div class="form__field">
+        <label for="visualAcuityLoss">Visual acuity loss (0-1)</label>
+        <input type="number" id="visualAcuityLoss" name="visualAcuityLoss" step="0.01" min="0" max="1" required />
+      </div>
+      <div class="form__field">
+        <label for="hbA1c">HbA1c %</label>
+        <input type="number" id="hbA1c" name="hbA1c" min="4" max="14" step="0.1" required />
+      </div>
+      <div class="form__field">
+        <label for="systolicBp">Systolic BP</label>
+        <input type="number" id="systolicBp" name="systolicBp" min="80" max="220" required />
+      </div>
+      <div class="form__field form__field--checkbox">
+        <label class="switch">
+          <input type="checkbox" id="macularEdema" name="macularEdema" value="true" />
+          <span class="switch__label">Macular edema present</span>
+        </label>
+      </div>
+      <div class="form__field form__field--checkbox">
+        <label class="switch">
+          <input type="checkbox" id="neovascularization" name="neovascularization" value="true" />
+          <span class="switch__label">Neovascularization detected</span>
+        </label>
+      </div>
+      <div class="form__field form__field--full">
+        <button type="submit" class="btn btn--solid">Save screening</button>
+      </div>
+      <p class="form__success" data-form-success hidden></p>
+      <p class="form__error" data-form-error hidden></p>
+    </form>
+  </section>
+
+  <section class="section" data-animate="fade-up">
+    <div class="section__header">
+      <p class="section__eyebrow">History</p>
+      <h2>Your screening timeline.</h2>
+    </div>
+    <div class="timeline" data-timeline>
+      <% screenings.forEach((screening) => { %>
+      <article class="timeline__event" data-stage="<%= screening.analysis.stage %>">
+        <header>
+          <h3><%= screening.analysis.stage %></h3>
+          <time datetime="<%= screening.recordedAt %>"><%= new Date(screening.recordedAt).toLocaleString() %></time>
+        </header>
+        <p><strong>Score:</strong> <%= screening.analysis.score %></p>
+        <p><%= screening.analysis.guidance %></p>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

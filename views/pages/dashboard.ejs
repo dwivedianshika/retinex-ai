@@ -1,0 +1,194 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main class="dashboard" id="main">
+  <section class="hero" data-animate="fade-up">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">Unified care workspace</p>
+      <h1>Hi <%= currentUser.name.split(' ')[0] %>, let’s keep eyes healthy.</h1>
+      <p>Review screenings, triage alerts, and share actionable diabetic retinopathy guidance with one secure login.</p>
+      <div class="hero__actions">
+        <% if (currentUser.role === 'professional') { %>
+        <a href="/professional" class="btn btn--solid">Open clinician view</a>
+        <% } else { %>
+        <a href="/patient" class="btn btn--solid">Go to patient portal</a>
+        <% } %>
+        <button type="button" class="btn btn--ghost" data-open-analyzer>Quick DR analysis</button>
+      </div>
+      <%- include('../partials/messages') %>
+      <dl class="stats">
+        <div class="stats__item">
+          <dt>Screenings tracked</dt>
+          <dd><%= stats.total %></dd>
+        </div>
+        <div class="stats__item">
+          <dt>Avg DR score</dt>
+          <dd><%= stats.avgScore %></dd>
+        </div>
+        <div class="stats__item">
+          <dt>High-risk cases</dt>
+          <dd><%= stats.severe %></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__card hero__card--gradient">
+        <h2>Live insights</h2>
+        <div class="hero__chart" data-chart></div>
+        <div class="hero__card-footer">
+          <span>Latest stage</span>
+          <strong><%= stats.latest ? stats.latest.analysis.stage : 'No DR' %></strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-animate="fade-up">
+    <div class="section__header">
+      <p class="section__eyebrow">Image Analysis</p>
+      <h2>Upload retinal images for instant DR detection.</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Upload Retinal Image</h3>
+        <form enctype="multipart/form-data" data-image-upload-form>
+          <div class="form__field">
+            <label for="image">Select retinal image (JPG, PNG)</label>
+            <input type="file" id="image" name="image" accept="image/*" required />
+          </div>
+          <div class="form__field form__field--checkbox">
+            <label class="switch">
+              <input type="checkbox" name="saveScreening" value="true" />
+              <span class="switch__label">Save to screening history</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn--solid">Analyze Image</button>
+          <div data-upload-progress style="display: none;"></div>
+          <div data-upload-result style="display: none;"></div>
+          <div data-upload-error style="display: none;"></div>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Try Sample Images</h3>
+        <p>Don't have a retinal image? Try analyzing one from our dataset.</p>
+        <button type="button" class="btn btn--ghost" data-sample-image>Get Random Sample</button>
+        <div data-sample-result hidden style="margin-top: 16px;">
+          <p><strong>Sample:</strong> <span data-sample-name></span></p>
+          <p><strong>Expected Level:</strong> <span data-sample-level></span></p>
+        </div>
+      </div>
+      <div class="card" data-image-result-card hidden>
+        <h3>Analysis Results</h3>
+        <div data-image-analysis-result></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-animate="fade-up">
+    <div class="section__header">
+      <p class="section__eyebrow">Recent screenings</p>
+      <h2>Track diabetic retinopathy progression in real-time.</h2>
+    </div>
+    <div class="timeline" data-timeline>
+      <% if (!screenings.length) { %>
+      <p class="empty-state">No screenings yet. Start by submitting the first eye health assessment.</p>
+      <% } %>
+      <% screenings.forEach((screening) => { %>
+      <article class="timeline__event" data-stage="<%= screening.analysis.stage %>">
+        <header>
+          <h3><%= screening.patientName %></h3>
+          <time datetime="<%= screening.recordedAt %>">
+            <%= new Date(screening.recordedAt).toLocaleString() %>
+          </time>
+        </header>
+        <p><strong>Stage:</strong> <%= screening.analysis.stage %></p>
+        <p><strong>Score:</strong> <%= screening.analysis.score %></p>
+        <p><strong>Guidance:</strong> <%= screening.analysis.guidance %></p>
+        <details>
+          <summary>View metrics</summary>
+          <ul class="metrics">
+            <li>Microaneurysms: <%= screening.metrics.microaneurysms %></li>
+            <li>Hemorrhages: <%= screening.metrics.hemorrhages %></li>
+            <li>Macular edema: <%= screening.metrics.macularEdema ? 'Yes' : 'No' %></li>
+            <li>Neovascularization: <%= screening.metrics.neovascularization ? 'Yes' : 'No' %></li>
+            <li>Visual acuity loss: <%= screening.metrics.visualAcuityLoss %></li>
+            <li>HbA1c: <%= screening.metrics.hbA1c %></li>
+            <li>Systolic BP: <%= screening.metrics.systolicBp %></li>
+          </ul>
+        </details>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section section--highlight" data-animate="fade-up">
+    <div class="section__header">
+      <p class="section__eyebrow">Diet insights</p>
+      <h2>Stage-specific nutrition to delay disease progression.</h2>
+    </div>
+    <div class="diet">
+      <article class="diet__card">
+        <h3>Focus foods for <%= dietPlan.stage %></h3>
+        <ul>
+          <% dietPlan.focus.forEach((item) => { %>
+          <li><%= item %></li>
+          <% }) %>
+        </ul>
+      </article>
+      <article class="diet__card">
+        <h3>Limit / avoid</h3>
+        <ul>
+          <% dietPlan.limit.forEach((item) => { %>
+          <li><%= item %></li>
+          <% }) %>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <dialog class="dialog" data-analyzer>
+    <form method="dialog" class="dialog__card" novalidate data-analyzer-form>
+      <header class="dialog__header">
+        <h2>Quick DR Analyzer</h2>
+        <button type="button" class="dialog__close" data-close-dialog aria-label="Close">×</button>
+      </header>
+      <div class="dialog__body">
+        <div class="grid grid--2">
+          <label>
+            Microaneurysms
+            <input type="number" name="microaneurysms" min="0" max="150" required />
+          </label>
+          <label>
+            Hemorrhages
+            <input type="number" name="hemorrhages" min="0" max="150" required />
+          </label>
+          <label>
+            Visual acuity loss (0-1)
+            <input type="number" name="visualAcuityLoss" step="0.01" min="0" max="1" required />
+          </label>
+          <label>
+            HbA1c %
+            <input type="number" name="hbA1c" step="0.1" min="4" max="14" required />
+          </label>
+          <label>
+            Systolic BP
+            <input type="number" name="systolicBp" min="80" max="220" required />
+          </label>
+          <label class="switch">
+            <input type="checkbox" name="macularEdema" value="true" />
+            <span class="switch__label">Macular edema present</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" name="neovascularization" value="true" />
+            <span class="switch__label">Neovascularization detected</span>
+          </label>
+        </div>
+        <output class="dialog__result" hidden data-analyzer-result></output>
+      </div>
+      <footer class="dialog__footer">
+        <button type="submit" class="btn btn--solid">Analyze now</button>
+        <button type="button" class="btn btn--ghost" data-close-dialog>Cancel</button>
+      </footer>
+    </form>
+  </dialog>
+</main>
+<%- include('../partials/footer') %>

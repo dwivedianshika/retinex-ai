@@ -1,0 +1,47 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main class="workspace" id="main">
+  <section class="section" data-animate="fade-up">
+    <div class="section__header">
+      <p class="section__eyebrow">Clinician cockpit</p>
+      <h1>Population-level retinal insights.</h1>
+      <p>Filter high-risk patients, review longitudinal trends, and export summaries for EHR upload.</p>
+    </div>
+    <div class="filters">
+      <label>
+        Sort by
+        <select data-sort-screenings>
+          <option value="latest">Latest first</option>
+          <option value="stage">Stage severity</option>
+          <option value="score">Score high → low</option>
+        </select>
+      </label>
+      <label class="switch">
+        <input type="checkbox" value="true" data-filter-severe />
+        <span class="switch__label">Only severe cases</span>
+      </label>
+    </div>
+    <div class="table" data-table>
+      <div class="table__head">
+        <span>Patient</span>
+        <span>Recorded</span>
+        <span>Stage</span>
+        <span>Score</span>
+        <span>Follow up</span>
+      </div>
+      <% screenings.forEach((screening) => { %>
+      <div class="table__row" data-stage="<%= screening.analysis.stage %>" data-score="<%= screening.analysis.score %>">
+        <span>
+          <strong><%= screening.patientName %></strong>
+          <small>Recorded by <%= screening.recordedBy === currentUser.id ? 'you' : 'team member' %></small>
+        </span>
+        <span><time datetime="<%= screening.recordedAt %>"><%= new Date(screening.recordedAt).toLocaleString() %></time></span>
+        <span class="badge badge--stage"><%= screening.analysis.stage %></span>
+        <span><%= screening.analysis.score %></span>
+        <span><%= screening.analysis.followUp %></span>
+      </div>
+      <% }) %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

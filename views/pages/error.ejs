@@ -1,0 +1,10 @@
+<%- include('../partials/head', { title, description: 'Error - RETINEX' }) %>
+<%- include('../partials/nav') %>
+<main class="section section--center" id="main">
+  <div class="empty-state empty-state--error">
+    <h1>Something went wrong</h1>
+    <p><%= message %></p>
+    <a href="/dashboard" class="btn btn--solid">Return to safety</a>
+  </div>
+</main>
+<%- include('../partials/footer') %>

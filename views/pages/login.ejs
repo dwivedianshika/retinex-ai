@@ -1,0 +1,35 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main class="auth" id="main">
+  <section class="auth__panel" data-animate="fade-up">
+    <h1 class="auth__title">Welcome back</h1>
+    <p class="auth__subtitle">Sign in to access your RETINEX workspace.</p>
+    <%- include('../partials/messages') %>
+    <form method="post" action="/login" class="form" novalidate>
+      <div class="form__field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email" />
+      </div>
+      <div class="form__field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn--solid btn--large">Sign in</button>
+    </form>
+    <p class="auth__footer">
+      New to RETINEX?
+      <a href="/register">Create an account</a>
+    </p>
+  </section>
+  <aside class="auth__aside" aria-hidden="true">
+    <div class="auth__hero">
+      <h2>Dynamic retina intelligence</h2>
+      <ul>
+        <li>Unified clinician + patient workspace</li>
+        <li>Realtime diabetic retinopathy staging</li>
+        <li>Personalised diet & lifestyle guidance</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+<%- include('../partials/footer') %>

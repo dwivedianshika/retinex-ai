@@ -1,0 +1,48 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main class="auth" id="main">
+  <section class="auth__panel" data-animate="fade-up">
+    <h1 class="auth__title">Create your RETINEX account</h1>
+    <p class="auth__subtitle">Choose your role to unlock the right workspace.</p>
+    <%- include('../partials/messages') %>
+    <form method="post" action="/register" class="form" novalidate>
+      <div class="form__field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" required autocomplete="name" />
+      </div>
+      <div class="form__field">
+        <label for="register-email">Email</label>
+        <input type="email" id="register-email" name="email" required autocomplete="email" />
+      </div>
+      <div class="form__field">
+        <label for="register-password">Password</label>
+        <input type="password" id="register-password" name="password" required autocomplete="new-password" />
+        <small class="form__hint">Minimum 8 characters with uppercase &amp; a number.</small>
+      </div>
+      <div class="form__field">
+        <label for="role">Role</label>
+        <select name="role" id="role" required>
+          <option value="" disabled selected>Select your experience</option>
+          <option value="professional">Clinician / Researcher</option>
+          <option value="patient">Person living with diabetes</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn--solid btn--large">Create account</button>
+    </form>
+    <p class="auth__footer">
+      Already have an account?
+      <a href="/login">Sign in</a>
+    </p>
+  </section>
+  <aside class="auth__aside" aria-hidden="true">
+    <div class="auth__hero">
+      <h2>Inclusive care, shared insights</h2>
+      <ul>
+        <li>Track progression with intuitive dashboards</li>
+        <li>Securely share updates with your care team</li>
+        <li>Access evidence-based diet recommendations</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+<%- include('../partials/footer') %>

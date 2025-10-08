@@ -1,0 +1,34 @@
+    <% if (messages && (messages.error.length || messages.success.length || messages.info.length)) { %>
+    <div class="flash" role="status" aria-live="polite">
+      <% if (messages.error.length) { %>
+      <div class="flash__message flash__message--error">
+        <strong>Error</strong>
+        <ul>
+          <% messages.error.forEach((msg) => { %>
+          <li><%= msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <% } %>
+      <% if (messages.success.length) { %>
+      <div class="flash__message flash__message--success">
+        <strong>Success</strong>
+        <ul>
+          <% messages.success.forEach((msg) => { %>
+          <li><%= msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <% } %>
+      <% if (messages.info.length) { %>
+      <div class="flash__message flash__message--info">
+        <strong>Heads up</strong>
+        <ul>
+          <% messages.info.forEach((msg) => { %>
+          <li><%= msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
